@@ -1,46 +1,52 @@
 # Gold vs US Inflation (CPI)
 
-This project analyzes the relationship between **gold prices** and **U.S. inflation** using reliable macroeconomic data sources.
+This project compares **U.S. inflation** (CPI) with **gold price changes** using:
 
-The goal is to compare **year-over-year (YoY) percentage changes** in gold prices and the U.S. Consumer Price Index (CPI), and to visualize how gold behaves relative to inflation over time.
+- **FRED** for CPI data
+- **Yahoo Finance** for gold prices (e.g., `GC=F` or `GLD`)
 
----
+The main focus is on:
 
-## 📌 Data Sources
-
-- **U.S. Inflation (CPI)**  
-  Source: FRED (Federal Reserve Economic Data)  
-  Series: `CPIAUCSL`  
-  Frequency: Monthly
-
-- **Gold prices**  
-  (To be added next step using Yahoo Finance)
+- **Year-over-Year (YoY) % change** comparison
+- **Indexed levels (start=100)** to compare long-run growth paths
 
 ---
 
-## ✅ What is implemented so far
+## ✅ Current status
 
-- Project structure initialized
-- Python virtual environment setup
-- Secure handling of API keys using `.env`
-- FRED API integration via `fredapi`
-- CPI data successfully downloaded from FRED
-- `.gitignore` configured to protect secrets and local files
+### Implemented
+
+- Secure API key handling via `.env` (not committed)
+- CPI download from FRED using `fredapi`
+- Gold price download from Yahoo Finance using `yfinance`
+- Monthly alignment
+- Two charts:
+  1. CPI YoY % vs Gold YoY %
+  2. Indexed levels (start=100): CPI vs Gold
+
+### In progress / Next steps
+
+- Rolling correlation (e.g., 5y/10y window)
+- Real gold series (deflated by CPI): `GOLD / CPI`
+- Optional regression analysis (inflation vs gold)
 
 ---
 
-## ⏭️ Next steps (planned)
+## 📌 Data sources
 
-- Integrate gold price data from **Yahoo Finance** (`GC=F` or `GLD`)
-- Align gold and CPI data to the same monthly frequency
-- Compute **Year-over-Year (% YoY) changes**
-- Plot comparison charts (Gold vs Inflation)
-- Optional: rolling correlation and regression analysis
+### Inflation (CPI)
+
+- Source: FRED (Federal Reserve Economic Data)
+- Series: `CPIAUCSL` (monthly)
+
+### Gold
+
+- Source: Yahoo Finance
+- Default ticker: `GC=F` (COMEX Gold Futures)
+- Alternative ticker: `GLD` (Gold ETF)
 
 ---
 
 ## 🔐 Environment variables
-
-This project uses environment variables to store sensitive information.
 
 Create a `.env` file in the project root:
